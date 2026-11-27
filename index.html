@@ -170,7 +170,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
       <div class="fila"><img src="img/logotipo-9F2241.png" alt="VIVO · Live Food"></div>
       <div class="barra"><i style="width:100%"></i></div>
       <h2 style="margin-top:24px">Tu resultado está listo</h2>
-      <p class="sub">Dinos tu nombre y cómo te contactamos para tu regalo de lanzamiento.</p>
+      <p class="sub">Dinos tu nombre y cómo te contactamos durante el lanzamiento.</p>
     </div>
     <form class="campos" id="form-datos" action="" method="post" novalidate>
       <div class="campo">
@@ -189,7 +189,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
       <div class="campo">
         <label for="celular">Tu celular</label>
         <input type="tel" id="celular" name="celular" autocomplete="tel-national" inputmode="tel" placeholder="300 123 4567" required>
-        <p class="ayuda">Por aquí te escribimos para coordinar la entrega de tu regalo.</p>
+        <p class="ayuda">Por aquí te escribimos sobre el lanzamiento de VIVO Food.</p>
       </div>
       <div class="campo">
         <span class="titulo">Tu cumpleaños <span class="opcional">· opcional</span></span>
@@ -201,7 +201,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
       </div>
       <label class="autoriza">
         <input type="checkbox" id="autorizo" name="autorizacion_datos" value="si" required>
-        <span>Autorizo a GREENNOVATION S.A.S. (VIVO Live) a tratar mis datos personales para enviarme mi resultado y mi regalo, contactarme por correo, WhatsApp o llamada sobre VIVO Food y conocer cómo compro y como en casa, según su <a href="privacidad.html" target="_blank">política de datos</a>, de acuerdo con la Ley 1581 de 2012.</span>
+        <span>Autorizo a GREENNOVATION S.A.S. (VIVO Live) a tratar mis datos personales para enviarme mi resultado y las novedades del lanzamiento, contactarme por correo, WhatsApp o llamada sobre VIVO Food y conocer cómo compro y como en casa, según su <a href="privacidad.html" target="_blank">política de datos</a>, de acuerdo con la Ley 1581 de 2012.</span>
       </label>
       <input type="hidden" name="respuestas" id="respuestas">
       <input type="hidden" name="resultado" id="resultado-campo">
@@ -380,7 +380,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
     $("linea-2").textContent = molestia;
     $("linea-2").hidden = !molestia;
     $("linea-3").textContent = p.vivo;
-    $("cierre").textContent = "Ya estás en la lista de prelanzamiento de VIVO Food. Te escribimos con tu regalo y con lo que viene.";
+    $("cierre").textContent = "Ya estás en la lista de prelanzamiento de VIVO Food. Recibes un regalo durante nuestro lanzamiento: te estaremos contando más en los próximos correos. Mantente atento.";
     $("resultado-campo").value = p.titulo.replace("\n", " ");
     mostrar("resultado");
   }
