@@ -88,7 +88,7 @@ h1,h2{font-weight:900;letter-spacing:-.05em;line-height:.98;text-wrap:balance}
 form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;flex:1}
 .campo label,.campo .titulo{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
 .campo .ayuda{font-size:14px;color:rgba(45,42,38,.75);margin-top:6px}
-.campo input[type=text],.campo input[type=email],.campo select{width:100%;font:inherit;font-size:17px;
+.campo input[type=text],.campo input[type=email],.campo input[type=tel],.campo select{width:100%;font:inherit;font-size:17px;
   padding:15px 14px;border:1px solid var(--regla);background:#fff;border-radius:0;color:var(--negro);
   -webkit-appearance:none;appearance:none}
 .campo select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M0 0h12L6 7z' fill='%235F6638'/%3E%3C/svg%3E");
@@ -143,8 +143,8 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
     <div class="cuerpo">
       <div class="ceja">Mercado de temporada</div>
       <h1>Tu mercado de temporada, seleccionado para tu hogar.</h1>
-      <p class="intro">Descubre qué revela tu mercado sobre tus prioridades al elegir y preparar tus alimentos. Al finalizar, recibe un 10% de descuento en VIVO Food.</p>
-      <button class="btn" type="button" id="empezar">Hacer el quiz y obtener 10% de descuento</button>
+      <p class="intro">Descubre qué revela tu mercado sobre tus prioridades al elegir y preparar tus alimentos. Al finalizar, recibes un regalo durante nuestro lanzamiento.</p>
+      <button class="btn" type="button" id="empezar">Hacer el quiz</button>
       <p class="letra">2 minutos · Cuidamos tus datos según nuestra <a href="privacidad.html" target="_blank">política de datos</a>.</p>
     </div>
   </section>
@@ -170,7 +170,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
       <div class="fila"><img src="img/logotipo-9F2241.png" alt="VIVO · Live Food"></div>
       <div class="barra"><i style="width:100%"></i></div>
       <h2 style="margin-top:24px">Tu resultado está listo</h2>
-      <p class="sub">Dinos tu nombre y a dónde te enviamos tu 10% de descuento.</p>
+      <p class="sub">Dinos tu nombre y cómo te contactamos para tu regalo de lanzamiento.</p>
     </div>
     <form class="campos" id="form-datos" action="" method="post" novalidate>
       <div class="campo">
@@ -187,6 +187,11 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
         <p class="ayuda">Para saber si llegamos hasta tu puerta.</p>
       </div>
       <div class="campo">
+        <label for="celular">Tu celular</label>
+        <input type="tel" id="celular" name="celular" autocomplete="tel-national" inputmode="tel" placeholder="300 123 4567" required>
+        <p class="ayuda">Por aquí te escribimos para coordinar la entrega de tu regalo.</p>
+      </div>
+      <div class="campo">
         <span class="titulo">Tu cumpleaños <span class="opcional">· opcional</span></span>
         <div class="doble">
           <select id="cumple-dia" name="cumple_dia" aria-label="Día"><option value="">Día</option></select>
@@ -196,7 +201,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
       </div>
       <label class="autoriza">
         <input type="checkbox" id="autorizo" name="autorizacion_datos" value="si" required>
-        <span>Autorizo a GREENNOVATION S.A.S. (VIVO Live) a tratar mis datos personales para enviarme mi descuento, escribirme sobre VIVO Food y conocer cómo compro y como en casa, según su <a href="privacidad.html" target="_blank">política de datos</a>, de acuerdo con la Ley 1581 de 2012.</span>
+        <span>Autorizo a GREENNOVATION S.A.S. (VIVO Live) a tratar mis datos personales para enviarme mi resultado y mi regalo, contactarme por correo, WhatsApp o llamada sobre VIVO Food y conocer cómo compro y como en casa, según su <a href="privacidad.html" target="_blank">política de datos</a>, de acuerdo con la Ley 1581 de 2012.</span>
       </label>
       <input type="hidden" name="respuestas" id="respuestas">
       <input type="hidden" name="resultado" id="resultado-campo">
@@ -221,14 +226,12 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
       <p class="l2" id="linea-3"></p>
     </div>
     <div class="regalo">
-      <div class="ceja">Tu descuento de prelanzamiento</div>
-      <p class="que">10% de descuento en productos de VIVO Food. Guárdalo: ya es tuyo.</p>
-      <div class="codigo">VIVOLAUNCH</div>
-      <p class="cond">Sirve solo el día que abramos las suscripciones: te avisamos por correo. <a href="condiciones.html" target="_blank">Condiciones</a></p>
+      <div class="ceja">Tu regalo de lanzamiento</div>
+      <p class="que">Recibes un regalo durante nuestro lanzamiento. Te estaremos contando más en los próximos correos.</p>
     </div>
     <div class="invita" id="invita" hidden>
       <div class="ceja">Pásalo a tu mesa</div>
-      <p>¿Alguien de tu casa o tu grupo vive lo mismo con el mercado? Mándale el quiz: también le llega su 10%.</p>
+      <p>¿Alguien de tu casa o tu grupo vive lo mismo con el mercado? Mándale el quiz para que descubra qué dice su mercado.</p>
       <button class="btn" type="button" id="compartir">Mandar mi link</button>
       <p class="link" id="mi-link"></p>
     </div>
@@ -377,7 +380,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
     $("linea-2").textContent = molestia;
     $("linea-2").hidden = !molestia;
     $("linea-3").textContent = p.vivo;
-    $("cierre").textContent = "Ya estás en la lista de prelanzamiento de VIVO Food. Te escribimos con tu descuento y con lo que viene.";
+    $("cierre").textContent = "Ya estás en la lista de prelanzamiento de VIVO Food. Te escribimos con tu regalo y con lo que viene.";
     $("resultado-campo").value = p.titulo.replace("\n", " ");
     mostrar("resultado");
   }
@@ -413,7 +416,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
     $("mi-link").textContent = link.replace(/^https?:\/\//, "");
     $("invita").hidden = false;
     $("compartir").onclick = function(){
-      var texto = "Hice este quiz de VIVO Food sobre cómo hacemos mercado. Haz el tuyo y te llega un 10%: ";
+      var texto = "Hice este quiz de VIVO Food sobre cómo hacemos mercado. Haz el tuyo: ";
       if (navigator.share){ navigator.share({title:"VIVO Food", text:texto, url:link}).catch(function(){}); return; }
       location.href = "https://wa.me/?text=" + encodeURIComponent(texto + link);
     };
@@ -423,12 +426,13 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
   $("form-datos").addEventListener("submit", function(e){
     e.preventDefault();
     if (enviando) return;
-    var nombre = $("nombre").value.trim(), correo = $("correo").value.trim(), barrio = $("barrio").value.trim();
+    var nombre = $("nombre").value.trim(), correo = $("correo").value.trim(), barrio = $("barrio").value.trim(), celular = $("celular").value.replace(/[^0-9+]/g, "");
     var err = "";
     if (!nombre) err = "Escribe tu nombre para ver tu resultado.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) err = "Revisa cómo escribiste tu correo: ahí te llega tu descuento.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) err = "Revisa cómo escribiste tu correo: ahí te llega tu resultado.";
     else if (!barrio) err = "Cuéntanos tu barrio o municipio para saber si llegamos.";
-    else if (!$("autorizo").checked) err = "Para enviarte tu descuento, necesitamos que marques la autorización.";
+    else if (!/^(\+?57)?3\d{9}$/.test(celular)) err = "Revisa tu celular: son 10 números y empieza por 3.";
+    else if (!$("autorizo").checked) err = "Para enviarte tu resultado, necesitamos que marques la autorización.";
     $("error").textContent = err;
     if (err) return;
     // Lo que se guardaría: cada respuesta con su texto, para poder contarlas.
@@ -439,13 +443,13 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
     $("respuestas").value = JSON.stringify(salida);
     var km = indiceMolestia(resp);
     var datos = {
-      nombre: nombre, correo: correo, barrio: barrio,
+      nombre: nombre, correo: correo, barrio: barrio, celular: celular,
       cumple_dia: $("cumple-dia").value, cumple_mes: $("cumple-mes").value,
       autorizacion_datos: "si", respuestas: $("respuestas").value,
       perfil: calcularPerfil(resp), molestia: km > -1 ? MOLESTIA_CLAVES[km] : "ninguna",
       ref: REF, fuente: FUENTE, sitio_web: $("sitio-web").value
     };
-    // El resultado se muestra solo cuando la persona quedó guardada: si no, no le llegaría su 10%.
+    // El resultado se muestra solo cuando la persona quedó guardada: si no, no le llegaría su correo.
     enviando = true;
     var boton = $("enviar"), textoBoton = boton.textContent;
     boton.disabled = true; boton.textContent = "Guardando…";
@@ -455,7 +459,8 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
       .then(function(r){
         listo();
         if (r && r.ok){ pintarResultado(nombre.split(" ")[0], correo); pintarInvitacion(r.codigo); return; }
-        var porCampo = {correo:"Revisa cómo escribiste tu correo: ahí te llega tu descuento.",
+        var porCampo = {correo:"Revisa cómo escribiste tu correo: ahí te llega tu resultado.",
+                        celular:"Revisa tu celular: son 10 números y empieza por 3.",
                         espera:"Recibimos muchos intentos desde esta conexión. Prueba otra vez en un rato."};
         $("error").textContent = porCampo[r && r.error] || "No pudimos guardar tus datos. Toca el botón otra vez.";
       })

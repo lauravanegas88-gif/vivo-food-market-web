@@ -16,7 +16,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 
-const VERSION_AUTORIZACION = '2026-11-07';   // cambia si cambia el texto de la autorización
+const VERSION_AUTORIZACION = '2026-11-26';   // cambia si cambia el texto de la autorización
 const PERFILES = ['casa', 'bienestar', 'origen', 'temporada'];
 const MOLESTIAS = ['se_danan', 'calidad', 'siempre_lo_mismo', 'salir_seguido', 'ninguna'];
 
@@ -146,6 +146,9 @@ function procesar(array $d, array $cfg, string $ip): array {
     $correo = mb_strtolower(limpiar((string)($d['correo'] ?? ''), 120));
     $nombre = limpiar((string)($d['nombre'] ?? ''), 60);
     $barrio = limpiar((string)($d['barrio'] ?? ''), 80);
+    // Celular de Colombia: 10 números que empiezan por 3 (se acepta con 57 o +57 delante).
+    $celular = preg_replace('/\D/', '', (string)($d['celular'] ?? '')) ?? '';
+    if (strlen($celular) === 12 && str_starts_with($celular, '57')) $celular = substr($celular, 2);
     $perfil = (string)($d['perfil'] ?? '');
     $molestia = (string)($d['molestia'] ?? '');
     $dia = (int)($d['cumple_dia'] ?? 0);
@@ -156,6 +159,7 @@ function procesar(array $d, array $cfg, string $ip): array {
     if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) return [400, ['ok' => false, 'error' => 'correo']];
     if ($nombre === '') return [400, ['ok' => false, 'error' => 'nombre']];
     if ($barrio === '') return [400, ['ok' => false, 'error' => 'barrio']];
+    if (!preg_match('/^3\d{9}$/', $celular)) return [400, ['ok' => false, 'error' => 'celular']];
     if (($d['autorizacion_datos'] ?? '') !== 'si') return [400, ['ok' => false, 'error' => 'autorizacion']];
     if (!in_array($perfil, PERFILES, true)) $perfil = 'temporada';
     if (!in_array($molestia, MOLESTIAS, true)) $molestia = 'ninguna';
@@ -175,7 +179,7 @@ function procesar(array $d, array $cfg, string $ip): array {
     // 1. Respaldo: si Brevo falla, aquí queda y se sube después (subir-pendientes.php).
     $fila = [$ahora, $correo, $nombre, $barrio, $dia ?: '', $mes ?: '', $perfil, $molestia,
              $resp['p1'], $resp['p2'], $resp['p3'], $resp['p4'], $codigo, $ref, $fuente,
-             VERSION_AUTORIZACION, substr(hash('sha256', $ip), 0, 16)];
+             VERSION_AUTORIZACION, substr(hash('sha256', $ip), 0, 16), $celular];   // celular al final: no corre las columnas viejas
     $csv = fopen('php://temp', 'r+');
     fputcsv($csv, $fila, ',', '"', '\\');
     rewind($csv);
@@ -193,7 +197,7 @@ function procesar(array $d, array $cfg, string $ip): array {
 
     // 2. Brevo. Los nombres de atributo deben existir en Brevo (ver notas-conexion.md).
     $atributos = [
-        'NOMBRE' => $nombre, 'BARRIO' => $barrio,
+        'NOMBRE' => $nombre, 'BARRIO' => $barrio, 'CELULAR' => $celular,
         'PERFIL' => $perfil, 'MOLESTIA' => $molestia,
         'P1_CAMBIARIA' => $resp['p1'], 'P2_DONDE_COMPRA' => $resp['p2'],
         'P3_LE_PASA' => $resp['p3'], 'P4_PESA_MAS' => $resp['p4'],
@@ -209,6 +213,15 @@ function procesar(array $d, array $cfg, string $ip): array {
         'email' => $correo, 'attributes' => $atributos,
         'listIds' => [(int)$cfg['lista_id']], 'updateEnabled' => true,
     ], $cfg);
+    // Si Brevo todavía no tiene el atributo CELULAR, se guarda sin él (el celular queda en el respaldo).
+    if ($estado === 400) {
+        unset($atributos['CELULAR']);
+        anotar($dir . '/errores.log', $ahora . ' brevo 400, reintento sin CELULAR ' . json_encode($cuerpo));
+        [$estado, $cuerpo] = brevo('POST', '/contacts', [
+            'email' => $correo, 'attributes' => $atributos,
+            'listIds' => [(int)$cfg['lista_id']], 'updateEnabled' => true,
+        ], $cfg);
+    }
     $nuevo = $estado === 201;
     $enBrevo = $estado === 201 || $estado === 204;
 
