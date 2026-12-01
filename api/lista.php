@@ -6,6 +6,8 @@
 // 2. Brevo: crea o actualiza el contacto con sus atributos y lo mete a la lista.
 // 3. Si llegó con ?ref=CODIGO de otra persona y es nuevo, le suma un referido a esa persona.
 // 4. Si es nuevo, Brevo le manda la bienvenida (d0-bienvenida.html, al lado de este archivo).
+// 5. Después de responder: la persona entra como fila a la hoja de la Community (Google Sheets, pestaña Quiz).
+//    Se encola en privado/pendientes-hoja.jsonl y se manda; si la hoja falla, queda en la cola para el próximo envío.
 // Responde JSON: {ok, codigo} o {ok:false, error}. La página solo muestra el resultado con ok:true.
 //
 // La clave de Brevo NO está aquí: vive en un archivo de configuración fuera de public_html
@@ -130,6 +132,79 @@ function bienvenida(string $correo, string $nombre, array $atributos, array $cfg
     if ($estado !== 201) anotar($cfg['_dir'] . '/errores.log', date('c') . ' bienvenida ' . $estado . ' ' . $correo . ' ' . json_encode($cuerpo));
 }
 
+// ---- Hoja de la Community (Google Sheets) ----
+// La URL de la hoja (Apps Script) y su clave viven en privado/vivo-food-hoja.php, que escribe
+// hoja-conectar.php una sola vez. Sin ese archivo las filas esperan en la cola.
+
+// Correos de prueba del quiz (los mismos de conteo/): no pasan a la hoja cuando se suben las viejas.
+function esPrueba(string $c): bool {
+    $c = strtolower($c);
+    return str_starts_with($c, 'lauravanegas88') || str_ends_with($c, '@vivolive.co')
+        || str_contains($c, 'prueba') || str_contains($c, '@example.');
+}
+
+// Una fila del respaldo CSV -> lo que recibe la hoja. Las filas viejas no traen celular (columna 17).
+function registroHoja(array $f): array {
+    $f = array_pad($f, 18, '');
+    return [
+        'id' => substr(hash('sha256', $f[0] . '|' . $f[1]), 0, 16),
+        'fecha' => $f[0], 'correo' => $f[1], 'nombre' => $f[2], 'barrio' => $f[3],
+        'dia' => (string)$f[4], 'mes' => (string)$f[5], 'perfil' => $f[6], 'molestia' => $f[7],
+        'p1' => $f[8], 'p2' => $f[9], 'p3' => $f[10], 'p4' => $f[11],
+        'codigo' => $f[12], 'ref' => $f[13], 'fuente' => $f[14], 'celular' => (string)$f[17],
+    ];
+}
+
+function configHoja(string $dir): array {
+    $ruta = $dir . '/vivo-food-hoja.php';
+    if (!is_file($ruta)) return [];
+    $c = require $ruta;
+    return is_array($c) && !empty($c['url']) && !empty($c['clave']) ? $c : [];
+}
+
+// POST a la hoja. Apps Script responde con un 302 a googleusercontent: se sigue con GET.
+// Se puede reemplazar en las pruebas con $GLOBALS['hoja_transporte'].
+function postHoja(string $url, array $cuerpo): array {
+    if (isset($GLOBALS['hoja_transporte'])) { return ($GLOBALS['hoja_transporte'])($url, $cuerpo); }
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_MAXREDIRS => 3, CURLOPT_TIMEOUT => 25, CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_HTTPHEADER => ['content-type: application/json'],
+        CURLOPT_POSTFIELDS => json_encode($cuerpo, JSON_UNESCAPED_UNICODE),
+    ]);
+    $texto = curl_exec($ch);
+    $estado = $texto === false ? 0 : (int)curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    return [$estado, is_string($texto) ? (json_decode($texto, true) ?? []) : []];
+}
+
+// Manda la cola a la hoja. Devuelve: sin-config | vacia | ocupada | ok | error.
+// Solo vacía la cola si la hoja dijo ok (la hoja no repite filas: usa el id).
+function enviarHoja(array $cfg): string {
+    $dir = $cfg['_dir'] ?? '';
+    $cola = $dir . '/pendientes-hoja.jsonl';
+    if ($dir === '' || !is_file($cola)) return 'vacia';
+    $hoja = configHoja($dir);
+    if (!$hoja) return 'sin-config';
+    $f = fopen($cola, 'r+');
+    if (!$f) return 'error';
+    if (!flock($f, LOCK_EX | LOCK_NB)) { fclose($f); return 'ocupada'; }   // otro envío ya la está mandando
+    $registros = [];
+    while (($l = fgets($f)) !== false) {
+        $r = json_decode(trim($l), true);
+        if (is_array($r)) $registros[] = $r;
+    }
+    if (!$registros) { ftruncate($f, 0); flock($f, LOCK_UN); fclose($f); return 'vacia'; }
+    [$estado, $r] = postHoja($hoja['url'], ['clave' => $hoja['clave'], 'registros' => $registros]);
+    $ok = $estado === 200 && ($r['ok'] ?? false) === true;
+    if ($ok) { ftruncate($f, 0); }
+    else { anotar($dir . '/errores.log', date('c') . ' hoja ' . $estado . ' ' . (string)($r['error'] ?? '') . ' (' . count($registros) . ' en cola)'); }
+    flock($f, LOCK_UN);
+    fclose($f);
+    return $ok ? 'ok' : 'error';
+}
+
 function procesar(array $d, array $cfg, string $ip): array {
     if (!$cfg || empty($cfg['secreto']) || $cfg['secreto'] === 'CADENA-LARGA-AL-AZAR') {
         return [500, ['ok' => false, 'error' => 'config']];
@@ -187,6 +262,7 @@ function procesar(array $d, array $cfg, string $ip): array {
     fclose($csv);
     $respaldo = $dir . '/lista-vivo-food.csv';
     $guardado = anotar($respaldo, $linea);
+    anotar($dir . '/pendientes-hoja.jsonl', json_encode(registroHoja($fila), JSON_UNESCAPED_UNICODE));
 
     if ($soloRespaldo) {
         if (!$guardado) return [502, ['ok' => false, 'error' => 'guardar']];
@@ -256,6 +332,12 @@ if (!defined('VIVO_FOOD_PRUEBAS')) {
     $crudo = file_get_contents('php://input') ?: '';
     $datos = str_starts_with((string)($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json')
         ? (json_decode($crudo, true) ?: []) : $_POST;
-    [$estado, $cuerpo] = procesar($datos, cargarConfig(), (string)($_SERVER['REMOTE_ADDR'] ?? ''));
-    responder($estado, $cuerpo);
+    $cfg = cargarConfig();
+    [$estado, $cuerpo] = procesar($datos, $cfg, (string)($_SERVER['REMOTE_ADDR'] ?? ''));
+    // Primero la respuesta a la persona; la hoja va después, sin hacerla esperar.
+    http_response_code($estado);
+    echo json_encode($cuerpo, JSON_UNESCAPED_UNICODE);
+    if (function_exists('litespeed_finish_request')) litespeed_finish_request();
+    elseif (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
+    if (($cuerpo['ok'] ?? false) === true && isset($cfg['_dir'])) enviarHoja($cfg);
 }
