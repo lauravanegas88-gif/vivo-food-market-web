@@ -1,0 +1,13 @@
+# HSTS: el navegador recuerda usar solo https por un año (2026-12-01).
+# La redirección http -> https ya la hace el CDN de Hostinger.
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# vivolive.co muestra el quiz de VIVO Food sin cambiar la dirección (2026-12-07).
+# La página vive en food-market/; lo que pide desde la raíz (img, api, fuentes...) se busca allá.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^$ food-market/index.html [L]
+RewriteRule ^((img|api|fuentes|conteo)/.+|condiciones\.html|privacidad\.html|legal\.css)$ food-market/$1 [L]
+</IfModule>

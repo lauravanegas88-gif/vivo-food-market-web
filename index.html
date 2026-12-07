@@ -354,6 +354,10 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
 </main>
 
 <script>
+// vivolive.co muestra esta página en la raíz (2026-12-07): si se entró por /food-market/, la barra dice solo vivolive.co.
+if (location.pathname === "/food-market/" || location.pathname === "/food-market/index.html") {
+  try { history.replaceState(null, "", "/" + location.search + location.hash); } catch(_){}
+}
 // En iPhone el botón solo cambia de color al tocarlo si la página escucha el toque.
 document.addEventListener("touchstart", function(){}, {passive:true});
 (function(){
