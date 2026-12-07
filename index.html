@@ -116,7 +116,7 @@ h1,h2{font-weight:900;letter-spacing:-.05em;line-height:.98;text-wrap:balance}
   .l-fecha .guardar{text-align:center}
   .l-fecha strong{white-space:nowrap;font-size:min(6vw,26px);line-height:1.15}
   .l-historia{grid-template-columns:1fr}
-  .l-historia .foto{min-height:0;aspect-ratio:4/3}
+  .l-historia .foto{min-height:0;aspect-ratio:4/5}
   .l-tres{grid-template-columns:1fr;gap:14px}
   .l-pie .envoltura{justify-content:center;text-align:center;padding-top:16px;padding-bottom:16px}
 }
@@ -233,7 +233,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
     </div>
 
     <div class="l-historia">
-      <div class="foto"><img src="img/temporada-productos.jpg" alt="Productos de la huerta, hierbas frescas y la bolsa de VIVO sobre una manta" loading="lazy"></div>
+      <div class="foto"><img src="img/temporada-productos-derecha.jpg" alt="Productos de la huerta, hierbas frescas y la bolsa de VIVO sobre una manta" loading="lazy"></div>
       <div class="texto">
         <div class="ceja">Suelo · Semillas · Campesinos</div>
         <h2>Cada alimento tiene una historia.</h2>
@@ -457,6 +457,7 @@ document.addEventListener("touchstart", function(){}, {passive:true});
 
   function siguiente(){
     if (!(resp[PREGUNTAS[i].id] || []).length) return;
+    contar(PREGUNTAS[i].id);
     if (i < PREGUNTAS.length - 1){ i++; pintarPregunta(); window.scrollTo(0,0); }
     else { mostrar("datos"); }
   }
@@ -514,7 +515,7 @@ document.addEventListener("touchstart", function(){}, {passive:true});
   })();
 
   document.querySelectorAll(".empezar").forEach(function(b){
-    b.addEventListener("click", function(){ i = 0; pintarPregunta(); mostrar("pregunta"); });
+    b.addEventListener("click", function(){ contar("empezo"); i = 0; pintarPregunta(); mostrar("pregunta"); });
   });
   $("siguiente").addEventListener("click", siguiente);
   $("atras").addEventListener("click", function(){
@@ -531,6 +532,16 @@ document.addEventListener("touchstart", function(){}, {passive:true});
   var REF = recordar("ref", (qsEntrada.get("ref") || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 6));
   var FUENTE = recordar("fuente", (qsEntrada.get("utm_source") || qsEntrada.get("f") || "").slice(0, 60)) || (REF ? "invitacion" : "");
   var ENDPOINT = "api/lista.php";
+
+  // Embudo (2026-12-07): cuántos entran, empiezan, responden cada pregunta y terminan. Solo números por día y origen:
+  // sin cookies ni datos de la persona. Cada paso cuenta una vez por visita (pestaña); en la vista ?paso= no cuenta.
+  function contar(e){
+    if (new URLSearchParams(location.search).get("paso")) return;
+    try { if (sessionStorage.getItem("vivo-paso-" + e)) return; sessionStorage.setItem("vivo-paso-" + e, "1"); } catch(_){}
+    var cuerpo = JSON.stringify({e: e, f: FUENTE || "directo"});
+    try { if (navigator.sendBeacon && navigator.sendBeacon("api/paso.php", cuerpo)) return; } catch(_){}
+    try { fetch("api/paso.php", {method:"POST", body:cuerpo, keepalive:true}).catch(function(){}); } catch(_){}
+  }
 
   function pintarInvitacion(codigo){
     if (!codigo) return;
@@ -580,7 +591,7 @@ document.addEventListener("touchstart", function(){}, {passive:true});
       .then(function(r){ return r.json().catch(function(){ return {ok:false}; }); })
       .then(function(r){
         listo();
-        if (r && r.ok){ pintarResultado(nombre.split(" ")[0], correo); pintarInvitacion(r.codigo); return; }
+        if (r && r.ok){ contar("termino"); pintarResultado(nombre.split(" ")[0], correo); pintarInvitacion(r.codigo); return; }
         var porCampo = {correo:"Revisa cómo escribiste tu correo: ahí te llega tu resultado.",
                         celular:"Revisa tu celular: son 10 números y empieza por 3.",
                         espera:"Recibimos muchos intentos desde esta conexión. Prueba otra vez en un rato."};
@@ -605,6 +616,7 @@ document.addEventListener("touchstart", function(){}, {passive:true});
     if (qs.get("codigo")) pintarInvitacion(qs.get("codigo"));
   } else {
     mostrar("portada");
+    contar("visita");
   }
 })();
 </script>
