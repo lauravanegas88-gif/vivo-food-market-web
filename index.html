@@ -62,8 +62,16 @@ h1,h2{font-weight:900;letter-spacing:-.05em;line-height:.98;text-wrap:balance}
 .l-hero h1{color:var(--oliva);font-size:clamp(48px,7.6vw,92px);margin-bottom:22px}
 .l-hero p.intro{font-size:clamp(16px,1.6vw,19px);line-height:1.5;max-width:36ch;margin-bottom:26px;text-wrap:pretty}
 .portada .l-cta{display:inline-flex;align-items:center;gap:30px;background:var(--vino);color:#fff;font-size:15px;font-weight:700;
-  padding:17px 22px;border-radius:2px;transition:transform .1s,background .2s}
-.portada .l-cta:hover{background:#861c37}.portada .l-cta:active{transform:scale(.98)}
+  padding:17px 22px;border-radius:2px;transition:transform .15s,background .2s,color .2s;
+  animation:vibra 3.2s ease-in-out 1s infinite,brilla 3.2s ease-out 1s infinite}
+.portada .l-cta span{display:inline-block;transition:transform .2s}
+/* Llama la atención: un temblor corto cada 3 s y un halo que se abre. Al pasar el cursor o el dedo: naranja de VIVO. */
+@keyframes vibra{0%,72%,100%{transform:none}75%{transform:translateX(-3px) rotate(-1.5deg)}78%{transform:translateX(3px) rotate(1.5deg)}
+  81%{transform:translateX(-3px) rotate(-1deg)}84%{transform:translateX(2px) rotate(1deg)}87%{transform:translateX(-1px)}90%{transform:none}}
+@keyframes brilla{0%,70%{box-shadow:0 0 0 0 rgba(159,34,65,.55)}100%{box-shadow:0 0 0 16px rgba(159,34,65,0)}}
+.portada .l-cta:hover,.portada .l-cta:focus-visible,.portada .l-cta:active{background:var(--naranja);color:var(--negro);animation:none;transform:scale(1.04)}
+.portada .l-cta:hover span,.portada .l-cta:active span{transform:translate(3px,-3px)}
+@media (prefers-reduced-motion:reduce){.portada .l-cta{animation:none}}
 .l-letra{font-size:12px;line-height:1.5;margin-top:16px;max-width:44ch}
 .l-letra a{text-underline-offset:2px}
 .l-foto{position:relative;align-self:stretch;min-height:420px}
@@ -341,6 +349,8 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
 </main>
 
 <script>
+// En iPhone el botón solo cambia de color al tocarlo si la página escucha el toque.
+document.addEventListener("touchstart", function(){}, {passive:true});
 (function(){
   // Las 4 preguntas. Los ids p1..p4 siguen este orden.
   var PREGUNTAS = [
