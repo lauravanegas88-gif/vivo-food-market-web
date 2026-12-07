@@ -107,7 +107,8 @@ h1,h2{font-weight:900;letter-spacing:-.05em;line-height:.98;text-wrap:balance}
 @media (max-width:760px){
   .l-hero .envoltura{grid-template-columns:1fr;padding-right:clamp(20px,5vw,56px);padding-bottom:0}
   .l-foto{min-height:0;aspect-ratio:4/5;margin:0 calc(-1 * clamp(20px,5vw,56px))}
-  .portada .l-cta{width:100%;justify-content:space-between}
+  .portada .l-cta{width:100%;justify-content:space-between;text-align:left;gap:12px;padding:17px 18px;font-size:14px}
+  .l-historia .ir.l-cta{font-size:14px}
   .l-fecha .envoltura{grid-template-columns:1fr;text-align:center;gap:6px;padding-top:22px;padding-bottom:22px}
   .l-fecha .guardar{text-align:center}
   .l-fecha strong{white-space:nowrap;font-size:min(6vw,26px);line-height:1.15}
@@ -210,7 +211,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
           <div class="ceja">Una nueva temporada está por comenzar.</div>
           <h1>Todo lo bueno tiene su temporada.</h1>
           <p class="intro">Del suelo a tus manos. Estamos preparando una nueva manera de descubrir, elegir y disfrutar los alimentos de temporada.</p>
-          <button class="ir l-cta empezar" type="button" id="empezar">Descubre qué tipo de comprador eres <span aria-hidden="true">↗</span></button>
+          <button class="ir l-cta empezar" type="button" id="empezar">Conoce qué valoras en la alimentación <span aria-hidden="true">↗</span></button>
           <p class="l-letra">Al completar el quiz, recibes un regalo durante nuestro lanzamiento, te estaremos contando más en los próximos correos. <a href="condiciones.html" target="_blank">Consulta las condiciones.</a></p>
         </div>
         <div class="l-foto">
@@ -234,7 +235,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
         <div class="ceja">Suelo · Semillas · Campesinos</div>
         <h2>Cada alimento tiene una historia.</h2>
         <p>Queremos acercarte a quienes cultivan, a la variedad de los ingredientes y a todo lo que sucede antes de que lleguen a tu mercado.</p>
-        <button class="ir l-cta empezar" type="button">Descubre qué tipo de comprador eres <span aria-hidden="true">↗</span></button>
+        <button class="ir l-cta empezar" type="button">Conoce qué valoras en la alimentación <span aria-hidden="true">↗</span></button>
       </div>
     </div>
 
@@ -328,7 +329,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
     <div class="logo-top"><img id="logo-resultado" src="img/logotipo-5F6638.png" alt="VIVO · Live Food"></div>
     <div class="foto"><img id="foto-resultado" src="img/marca-03.jpg" alt=""></div>
     <div class="cuerpo">
-      <div class="ceja" id="ceja-resultado">Este es tu tipo de comprador</div>
+      <div class="ceja" id="ceja-resultado">Esto es lo que valoras en la alimentación</div>
       <h1 id="titulo-resultado"></h1>
       <p class="l1" id="linea-1"></p>
       <p class="l2" id="linea-2"></p>
@@ -340,7 +341,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
     </div>
     <div class="invita" id="invita" hidden>
       <div class="ceja">Pásalo a tu mesa</div>
-      <p>¿Alguien de tu casa o tu grupo vive lo mismo con el mercado? Mándale el quiz para que descubra qué tipo de comprador es.</p>
+      <p>¿Alguien de tu casa o tu grupo vive lo mismo con el mercado? Mándale el quiz para que conozca qué valora en la alimentación.</p>
       <button class="btn" type="button" id="compartir">Mandar mi link</button>
       <p class="link" id="mi-link"></p>
     </div>
@@ -486,7 +487,7 @@ document.addEventListener("touchstart", function(){}, {passive:true});
     sec.classList.toggle("oscuro", p.oscuro);
     $("logo-resultado").src = logoSobre(p.color);
     $("foto-resultado").src = p.foto; $("foto-resultado").alt = p.alt;
-    $("ceja-resultado").textContent = nombre ? (nombre + ", este es tu tipo de comprador") : "Este es tu tipo de comprador";
+    $("ceja-resultado").textContent = nombre ? (nombre + ", esto es lo que valoras en la alimentación") : "Esto es lo que valoras en la alimentación";
     $("titulo-resultado").textContent = p.titulo;
     $("linea-1").textContent = p.l1;
     $("linea-2").textContent = molestia;
