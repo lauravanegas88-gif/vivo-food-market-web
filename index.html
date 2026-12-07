@@ -318,7 +318,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
     <div class="logo-top"><img id="logo-resultado" src="img/logotipo-5F6638.png" alt="VIVO · Live Food"></div>
     <div class="foto"><img id="foto-resultado" src="img/marca-03.jpg" alt=""></div>
     <div class="cuerpo">
-      <div class="ceja" id="ceja-resultado">Esto dice tu mercado sobre lo que te importa</div>
+      <div class="ceja" id="ceja-resultado">Este es tu tipo de comprador</div>
       <h1 id="titulo-resultado"></h1>
       <p class="l1" id="linea-1"></p>
       <p class="l2" id="linea-2"></p>
@@ -330,7 +330,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
     </div>
     <div class="invita" id="invita" hidden>
       <div class="ceja">Pásalo a tu mesa</div>
-      <p>¿Alguien de tu casa o tu grupo vive lo mismo con el mercado? Mándale el quiz para que descubra qué dice su mercado.</p>
+      <p>¿Alguien de tu casa o tu grupo vive lo mismo con el mercado? Mándale el quiz para que descubra qué tipo de comprador es.</p>
       <button class="btn" type="button" id="compartir">Mandar mi link</button>
       <p class="link" id="mi-link"></p>
     </div>
@@ -474,7 +474,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
     sec.classList.toggle("oscuro", p.oscuro);
     $("logo-resultado").src = logoSobre(p.color);
     $("foto-resultado").src = p.foto; $("foto-resultado").alt = p.alt;
-    $("ceja-resultado").textContent = nombre ? (nombre + ", esto dice tu mercado sobre lo que te importa") : "Esto dice tu mercado sobre lo que te importa";
+    $("ceja-resultado").textContent = nombre ? (nombre + ", este es tu tipo de comprador") : "Este es tu tipo de comprador";
     $("titulo-resultado").textContent = p.titulo;
     $("linea-1").textContent = p.l1;
     $("linea-2").textContent = molestia;
