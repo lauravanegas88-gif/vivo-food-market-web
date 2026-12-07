@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Descubre qué dice tu mercado sobre lo que te importa · VIVO Live Food</title>
+<title>Todo lo bueno tiene su temporada · VIVO Live Food</title>
 <meta name="robots" content="noindex, nofollow">
 <style>
 @font-face{font-family:"TT Norms";src:url("fuentes/TTNorms-Regular.otf") format("opentype");font-weight:400;font-display:swap}
@@ -44,19 +44,69 @@ h1,h2{font-weight:900;letter-spacing:-.05em;line-height:.98;text-wrap:balance}
 .btn-texto{appearance:none;background:none;border:0;font:inherit;font-size:12px;font-weight:700;
   letter-spacing:.12em;text-transform:uppercase;color:var(--oliva);padding:14px 4px;cursor:pointer}
 
-/* ---------- Portada ---------- */
-.portada{background:var(--base)}
-.portada .bloque-top{background:var(--oliva);color:#fff;padding:22px 24px 26px;position:relative}
-.portada .logo-top img{width:150px}
-.portada .foto{height:300px;overflow:hidden;background:var(--verde)}
-.portada .foto img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
-.portada .cuerpo{padding:30px 24px 30px;flex:1;display:flex;flex-direction:column}
-.portada .ceja{color:var(--oliva);margin-bottom:18px;border-top:1px solid var(--regla);padding-top:18px}
-.portada h1{font-size:40px;margin-bottom:20px}
-.portada p.intro{font-size:17px;line-height:1.6;margin-bottom:28px;max-width:34ch;text-wrap:pretty}
-.portada .letra{font-size:12px;color:rgba(45,42,38,.75);text-align:center;margin-top:14px;line-height:1.5}
-.portada .franja{display:flex;height:10px}
-.portada .franja span{flex:1}
+/* ---------- Portada: landing "Todo lo bueno tiene su temporada" (diseño de Laura, 2026-12-07) ---------- */
+/* La portada va a todo el ancho; el quiz sigue en su columna de 480 px. */
+.app.ancha{max-width:none}
+.portada{background:var(--verde)}
+.portada .envoltura{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.portada .ceja{color:var(--negro)}
+.portada h1,.portada h2{font-weight:700;letter-spacing:-.045em;line-height:.95}
+.portada .ir{appearance:none;border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0}
+.l-nav{background:var(--oliva)}
+.l-nav .envoltura{display:flex;align-items:center;justify-content:space-between;height:clamp(64px,8vw,86px)}
+.l-nav img{width:clamp(70px,8vw,92px)}
+.l-nav .ir{color:var(--verde);font-size:13px;font-weight:700}
+.l-hero .envoltura{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(24px,5vw,72px);align-items:center;
+  padding-top:clamp(36px,6vw,64px);padding-bottom:clamp(36px,6vw,64px);padding-right:0}
+.l-hero .ceja{margin-bottom:clamp(18px,3vw,30px)}
+.l-hero h1{color:var(--oliva);font-size:clamp(48px,7.6vw,92px);margin-bottom:22px}
+.l-hero p.intro{font-size:clamp(16px,1.6vw,19px);line-height:1.5;max-width:36ch;margin-bottom:26px;text-wrap:pretty}
+.portada .l-cta{display:inline-flex;align-items:center;gap:30px;background:var(--vino);color:#fff;font-size:15px;font-weight:700;
+  padding:17px 22px;border-radius:2px;transition:transform .1s,background .2s}
+.portada .l-cta:hover{background:#861c37}.portada .l-cta:active{transform:scale(.98)}
+.l-letra{font-size:12px;line-height:1.5;margin-top:16px;max-width:44ch}
+.l-letra a{text-underline-offset:2px}
+.l-foto{position:relative;align-self:stretch;min-height:420px}
+.l-foto img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.l-sello{position:absolute;right:clamp(12px,2vw,20px);bottom:clamp(12px,2vw,20px);background:var(--amarillo);
+  font-weight:700;font-size:clamp(13px,1.3vw,16px);line-height:1.25;padding:14px 16px;max-width:17ch}
+.l-fecha{background:var(--oliva);color:#fff}
+.l-fecha .envoltura{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:clamp(70px,8vw,92px)}
+.l-fecha .ceja{color:#fff}
+.l-fecha strong{font-size:clamp(26px,3.4vw,40px);font-weight:700;letter-spacing:-.04em;white-space:nowrap}
+.l-fecha .guardar{text-align:right;font-size:13px}
+.l-historia{display:grid;grid-template-columns:1fr 1.35fr;background:var(--rosa)}
+.l-historia .foto{min-height:340px;position:relative}
+.l-historia .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.l-historia .texto{padding:clamp(40px,6vw,80px) clamp(24px,5vw,56px);align-self:center;max-width:620px}
+.l-historia .ceja{margin-bottom:16px}
+.l-historia h2{color:var(--vino);font-size:clamp(38px,4.6vw,56px);margin-bottom:22px}
+.l-historia p{font-size:clamp(16px,1.5vw,18px);line-height:1.5;margin-bottom:26px;max-width:42ch;text-wrap:pretty}
+.l-historia .ir{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.l-origen{background:var(--amarillo);padding:clamp(40px,5vw,60px) 0 clamp(28px,3vw,36px)}
+.l-origen .ceja{margin-bottom:14px}
+.l-origen h2{color:var(--oliva);font-size:clamp(38px,4.6vw,56px);margin-bottom:clamp(22px,3vw,30px)}
+.l-tres{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1vw,12px)}
+.l-tres figure{margin:0}
+.l-tres .marco{aspect-ratio:4/5;overflow:hidden}
+.l-tres img{width:100%;height:100%;object-fit:cover}
+.l-tres figcaption{font-weight:700;font-size:clamp(17px,1.8vw,22px);letter-spacing:-.02em;padding:12px 14px}
+.l-pie{background:var(--negro);color:var(--amarillo);font-size:12px}
+.l-pie .envoltura{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;flex-wrap:wrap}
+.l-pie b{font-weight:700;letter-spacing:.06em}
+.l-pie a{color:var(--amarillo);opacity:.8}
+@media (max-width:760px){
+  .l-hero .envoltura{grid-template-columns:1fr;padding-right:clamp(20px,5vw,56px);padding-bottom:0}
+  .l-foto{min-height:0;aspect-ratio:4/5;margin:0 calc(-1 * clamp(20px,5vw,56px))}
+  .portada .l-cta{width:100%;justify-content:space-between}
+  .l-fecha .envoltura{grid-template-columns:1fr;text-align:center;gap:6px;padding-top:22px;padding-bottom:22px}
+  .l-fecha .guardar{text-align:center}
+  .l-historia{grid-template-columns:1fr}
+  .l-historia .foto{min-height:0;aspect-ratio:4/3}
+  .l-tres{grid-template-columns:1fr;gap:14px}
+  .l-pie .envoltura{justify-content:center;text-align:center;padding-top:16px;padding-bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){.pantalla.activa{animation:none}}
 
 /* ---------- Preguntas ---------- */
 .cabeza{background:var(--bloque);padding:18px 24px 28px;transition:background .3s}
@@ -137,16 +187,65 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
 
   <!-- 1. PORTADA -->
   <section class="pantalla portada" data-paso="portada">
-    <div class="bloque-top"><div class="logo-top"><img src="img/logotipo-blanco.png" alt="VIVO · Live Food"></div></div>
-    <div class="foto"><img src="img/marca-02.jpg" alt="Caja de mercado de VIVO con frutas y verduras"></div>
-    <div class="franja" aria-hidden="true"><span style="background:var(--verde)"></span><span style="background:var(--rosa)"></span><span style="background:var(--amarillo)"></span><span style="background:var(--naranja)"></span></div>
-    <div class="cuerpo">
-      <div class="ceja">Mercado de temporada</div>
-      <h1>Descubre qué dice tu mercado sobre lo que te importa.</h1>
-      <p class="intro">Unas preguntas sencillas sobre cómo eliges y preparas tus alimentos. Al finalizar, recibes un regalo durante nuestro lanzamiento.</p>
-      <button class="btn" type="button" id="empezar">Hacer el quiz</button>
-      <p class="letra">2 minutos · Cuidamos tus datos según nuestra <a href="privacidad.html" target="_blank">política de datos</a>.</p>
+    <header class="l-nav">
+      <div class="envoltura">
+        <img src="img/logotipo-B7CD96.png" alt="VIVO · Live Food">
+        <button class="ir empezar" type="button">Haz el quiz ↗</button>
+      </div>
+    </header>
+
+    <div class="l-hero">
+      <div class="envoltura">
+        <div>
+          <div class="ceja">Una nueva temporada está por comenzar.</div>
+          <h1>Todo lo bueno tiene su temporada.</h1>
+          <p class="intro">Del suelo a tus manos. Estamos preparando una nueva manera de descubrir, elegir y disfrutar los alimentos de temporada.</p>
+          <button class="ir l-cta empezar" type="button" id="empezar">Descubre qué tipo de comprador eres <span aria-hidden="true">↗</span></button>
+          <p class="l-letra">Al completar el quiz, recibes un regalo durante nuestro lanzamiento, te estaremos contando más en los próximos correos. <a href="condiciones.html" target="_blank">Consulta las condiciones.</a></p>
+        </div>
+        <div class="l-foto">
+          <img src="img/temporada-hero-huerta.jpg" alt="Una huerta en ladera con cultivos en hileras y dos personas entre los surcos" fetchpriority="high">
+          <div class="l-sello">Naturalmente, hay mucho detrás.</div>
+        </div>
+      </div>
     </div>
+
+    <div class="l-fecha">
+      <div class="envoltura">
+        <div class="ceja">Apertura de suscripciones</div>
+        <strong>15 de enero · 2027</strong>
+        <div class="guardar">Una fecha para guardar.</div>
+      </div>
+    </div>
+
+    <div class="l-historia">
+      <div class="foto"><img src="img/temporada-productos.jpg" alt="Productos de la huerta, hierbas frescas y la bolsa de VIVO sobre una manta" loading="lazy"></div>
+      <div class="texto">
+        <div class="ceja">Suelo · Semillas · Campesinos</div>
+        <h2>Cada alimento tiene una historia.</h2>
+        <p>Queremos acercarte a quienes cultivan, a la variedad de los ingredientes y a todo lo que sucede antes de que lleguen a tu mercado.</p>
+        <button class="ir empezar" type="button">Descubre qué tipo de comprador eres ↗</button>
+      </div>
+    </div>
+
+    <div class="l-origen">
+      <div class="envoltura">
+        <div class="ceja">Naturalmente, hay mucho detrás.</div>
+        <h2>Del origen al disfrute.</h2>
+        <div class="l-tres">
+          <figure><div class="marco"><img src="img/temporada-el-suelo.jpg" alt="Persona con sombrero cosechando hojas en la huerta" loading="lazy"></div><figcaption style="background:var(--verde)">El suelo.</figcaption></figure>
+          <figure><div class="marco"><img src="img/temporada-las-manos.jpg" alt="Tres personas alrededor de una bandeja de plántulas, vistas desde arriba" loading="lazy"></div><figcaption style="background:var(--rosa)">Las manos.</figcaption></figure>
+          <figure><div class="marco"><img src="img/temporada-el-sabor.jpg" alt="Manos sosteniendo un bowl con fruta fresca y flores" loading="lazy"></div><figcaption style="background:var(--naranja)">El sabor.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <footer class="l-pie">
+      <div class="envoltura">
+        <b>VIVO LIVE FOOD</b>
+        <span>Conocimiento · propósito · visión · <a href="privacidad.html" target="_blank">Política de datos</a></span>
+      </div>
+    </footer>
   </section>
 
   <!-- 2. PREGUNTAS (una sola pantalla que se rellena con JavaScript) -->
@@ -292,6 +391,7 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
     document.querySelectorAll(".pantalla").forEach(function(s){
       s.classList.toggle("activa", s.dataset.paso === paso);
     });
+    $("app").classList.toggle("ancha", paso === "portada");
     window.scrollTo(0,0);
   }
 
@@ -393,7 +493,9 @@ form.campos{padding:22px 24px 8px;display:flex;flex-direction:column;gap:18px;fl
       .forEach(function(t, k){ m.add(new Option(t, k+1)); });
   })();
 
-  $("empezar").addEventListener("click", function(){ i = 0; pintarPregunta(); mostrar("pregunta"); });
+  document.querySelectorAll(".empezar").forEach(function(b){
+    b.addEventListener("click", function(){ i = 0; pintarPregunta(); mostrar("pregunta"); });
+  });
   $("siguiente").addEventListener("click", siguiente);
   $("atras").addEventListener("click", function(){
     if (i > 0){ i--; pintarPregunta(); window.scrollTo(0,0); } else { mostrar("portada"); }
